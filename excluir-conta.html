@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excluir conta · Poupa!</title>
+<meta name="theme-color" content="#1fc760">
+<link rel="icon" href="icon-192.png">
+<style>
+/* Página de exclusão: uma coluna calma, um passo de cada vez. */
+:root{color-scheme:light;--g:#1fc760;--gd:#0f9d47;--ink:#27342d;--mut:#66756c;--line:#e5ebe6;--tint:#e1f6e8;--red:#d93a4a}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--g);color:#fff;padding:14px 20px;font-weight:800;font-size:1.15rem}
+main{max-width:620px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:1.8rem;line-height:1.15;margin:0 0 10px}
+p,li{margin:0 0 10px}ul{padding-left:20px}
+.mut{color:var(--mut);font-size:.92rem}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin:18px 0}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 16px;min-height:44px;cursor:pointer}
+.go{background:var(--g);color:#fff}.del{background:var(--red);color:#fff}.alt{background:var(--tint);color:var(--gd)}
+button:disabled{opacity:.5;cursor:not-allowed}
+input{font:inherit;font-size:16px;width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;margin:6px 0 12px}
+label{display:block;font-size:.9rem;color:var(--mut)}
+#msg{margin-top:12px;font-weight:600}
+a{color:var(--gd)}
+</style>
+</head>
+<body>
+<header>Poupa!</header>
+<main>
+<h1>Excluir conta e dados</h1>
+<p>Aqui você apaga a sua conta do Poupa! e todos os dados guardados na nuvem. Isso não pode ser desfeito.</p>
+<ul>
+<li><b>O que é apagado:</b> sua conta de login no Poupa! e a cópia do seu desafio na nuvem (meta, casas marcadas, valores, datas, banco e modalidade).</li>
+<li><b>O que não é apagado aqui:</b> os dados salvos no seu aparelho. Para apagá-los, use “Limpar todo o desafio” no app ou desinstale o app.</li>
+<li><b>Assinatura:</b> é cobrada pela Google Play. Cancele em Google Play, Pagamentos e assinaturas, para não ser cobrado de novo.</li>
+</ul>
+
+<div class="card">
+<p><b>1.</b> Entre com a mesma conta Google que você usa no Poupa!.</p>
+<button class="go" id="entrar">Entrar com Google</button>
+<p class="mut" id="quem"></p>
+<div id="passo2" hidden>
+<p><b>2.</b> Para confirmar, digite EXCLUIR.</p>
+<label for="conf">Confirmação</label>
+<input id="conf" autocomplete="off">
+<button class="del" id="excluir">Excluir definitivamente</button>
+<button class="alt" id="sair">Sair sem excluir</button>
+</div>
+<p id="msg" role="status"></p>
+</div>
+
+<p class="mut">Não consegue entrar? Escreva para o e-mail de contato do desenvolvedor exibido na página do Poupa! na Google Play, informando o e-mail da conta, que faremos a exclusão.</p>
+<p class="mut"><a href="privacidade.html">Política de privacidade</a> · <a href="./">Voltar ao Poupa!</a></p>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),msg=t=>{$("msg").textContent=t};
+const cfg={apiKey:"AIzaSyAZU8ZBZWU59yNxlf5ylVHhPeUYh4hEpiY",authDomain:"poupa-6bd87.firebaseapp.com",projectId:"poupa-6bd87",storageBucket:"poupa-6bd87.firebasestorage.app",messagingSenderId:"610912677853",appId:"1:610912677853:web:a3d9a52d8a3e97bf141034"};
+let auth,db;
+try{firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore()}catch(e){msg("Não foi possível carregar. Verifique a internet e recarregue a página.")}
+const gp=()=>new firebase.auth.GoogleAuthProvider();
+if(auth){
+auth.onAuthStateChanged(u=>{$("passo2").hidden=!u;$("entrar").hidden=!!u;$("quem").textContent=u?"Conectado como "+(u.email||"sua conta Google")+".":""});
+auth.getRedirectResult().catch(()=>{});
+}
+$("entrar").onclick=()=>{if(!auth)return;msg("");auth.signInWithPopup(gp()).catch(e=>{if(e&&/popup/.test(e.code||""))return auth.signInWithRedirect(gp());msg("Não foi possível entrar ("+((e&&e.code)||"erro")+").")})};
+$("sair").onclick=()=>{auth.signOut();$("conf").value="";msg("Você saiu. Nada foi excluído.")};
+$("excluir").onclick=async()=>{
+ if($("conf").value.trim().toUpperCase()!=="EXCLUIR"){msg("Digite EXCLUIR para confirmar.");return}
+ const u=auth.currentUser;if(!u)return;$("excluir").disabled=true;msg("Excluindo…");
+ const ref=db.collection("usuarios").doc(u.uid);
+ try{await ref.delete();await u.delete()}
+ catch(e){
+  if(e&&e.code==="auth/requires-recent-login"){try{await u.reauthenticateWithPopup(gp());await ref.delete();await u.delete()}catch(e2){$("excluir").disabled=false;msg("Não foi possível excluir ("+((e2&&e2.code)||"erro")+"). Tente de novo.");return}}
+  else{$("excluir").disabled=false;msg("Não foi possível excluir ("+((e&&e.code)||"erro")+"). Tente de novo.");return}
+ }
+ $("conf").value="";$("passo2").hidden=true;$("entrar").hidden=true;$("quem").textContent="";
+ msg("Pronto: sua conta e os dados da nuvem foram excluídos. Lembre-se de cancelar a assinatura na Google Play, se ainda estiver ativa.");
+};
+}
+</script>
+</body>
+</html>
