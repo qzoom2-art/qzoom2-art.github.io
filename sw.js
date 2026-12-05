@@ -1,5 +1,5 @@
 // Poupa! - funcionamento offline. Busca a versão nova na rede e usa a cópia guardada sem internet.
-const C = 'poupa-v1';
+const C = 'poupa-v2';
 const A = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './privacidade.html', './excluir-conta.html'];
 
 self.addEventListener('install', e => {

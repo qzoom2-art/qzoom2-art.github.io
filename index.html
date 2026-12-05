@@ -157,9 +157,21 @@ body{background:#fff}.stat,input,.c{background:#fff}.stat.hl{background:var(--ti
 .chip[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}.chip[aria-pressed=true]::before{content:"✓ "}
 .gl{stroke:var(--line);stroke-width:1}.gt{fill:var(--mut);font-size:11px}.ga{fill:var(--green);opacity:.18}.gl2{fill:none;stroke:var(--green);stroke-width:3;stroke-linejoin:round}.gpl{stroke:#5a7bef;stroke-dasharray:6 5;stroke-width:2}.gp{stroke:#ff9f43;stroke-dasharray:6 5;stroke-width:2.5}.gg{stroke:var(--mut);stroke-dasharray:2 4}.gtd{stroke:var(--ink);opacity:.35}.gdl{stroke:var(--coral);opacity:.6;stroke-dasharray:3 4}.gdot{fill:var(--green)}
 .lg2{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;margin:6px 0}.lg2 i{display:inline-block;width:18px;height:0;border-top:3px solid;margin-right:5px;vertical-align:middle}
+.gate{position:fixed;inset:0;z-index:100;background:#fff;display:flex;align-items:center;justify-content:center;padding:24px 20px;overflow:auto}
+.gate[hidden]{display:none}.gin{max-width:420px;width:100%;text-align:center;margin:auto}
+.gimg{width:180px;max-width:55vw;height:auto;border-radius:28px;animation:bob 2.4s ease-in-out infinite;box-shadow:0 14px 28px -16px rgba(31,100,60,.5)}
+.gin h1{font-size:2.3rem;margin:14px 0 6px;color:var(--gd);letter-spacing:-.02em}
+.gin .gbtn{display:block;width:100%;margin:14px 0 0;background:var(--green);color:#fff;font-size:1.05rem;padding:14px;border-radius:14px}
+.gin .galt{display:block;width:100%;margin:10px 0 0;background:var(--tint);color:var(--gd);padding:13px;border-radius:14px}
+.gin .glink{background:none;color:var(--mut);margin-top:10px;text-decoration:underline;box-shadow:none}
+.gmsg{color:var(--coral);font-weight:600;min-height:1.2em;margin-top:12px}.gsmall{font-size:.8rem;margin-top:16px}
+body.lk{overflow:hidden}body.lk main,body.lk .bnav{visibility:hidden}
+#bioask{z-index:110;background:rgba(20,30,25,.5)}#bioask .gin{background:#fff;border-radius:22px;padding:22px}
 </style>
 </head>
 <body>
+<div class="gate" id="gate" hidden></div>
+<div class="gate" id="bioask" hidden><div class="gin"><h2 style="font-size:1.4rem;margin:0 0 8px">Entrar com a digital?</h2><p>Nas próximas vezes, abra o Poupa com a digital (ou com o bloqueio de tela do celular), sem precisar entrar com o Google.</p><p class="mut">O Poupa não recebe a sua digital: quem confere é o próprio Android. Ele pode pedir para criar uma "chave de acesso", que é como guarda essa permissão.</p><button class="gbtn" id="bioYes">Ativar digital</button><button class="glink" id="bioNo">Agora não</button></div></div>
 <header class="top"><i class="lg"></i><b>Poupa!</b><a href="#visao">visão geral</a><a href="#rcard">renda</a><a href="#gcard">casas</a><a href="#prog">progresso</a><a href="#extrato" id="goext">extrato</a><a href="#guia" id="goguia">como funciona</a></header>
 <main id="home">
 <h1>Minha Economia Diária 2027</h1>
@@ -282,7 +294,7 @@ body{background:#fff}.stat,input,.c{background:#fff}.stat.hl{background:var(--ti
 </section>
 
 <section class="card" id="nuvem">
-<h2><i class="ic">☁️</i>Salvar na nuvem (assinantes)</h2>
+<h2><i class="ic">👤</i>Minha conta e nuvem</h2>
 <p class="mut">Com a assinatura, o Poupa salva seu desafio sozinho na sua conta Google. Trocou de celular ou reinstalou o app? É só entrar de novo e tudo volta.</p>
 <div id="nvst" class="mini" style="margin-top:8px"></div>
 <div class="tools" id="nvbtns" style="margin-top:10px"></div>
@@ -339,6 +351,7 @@ body{background:#fff}.stat,input,.c{background:#fff}.stat.hl{background:var(--ti
 
 <section class="card"><h2><i class="ic">🧭</i>Passo a passo</h2>
 <ol class="st">
+<li><b>Entre na sua conta.</b> Na tela de entrada, toque em “Entrar com Google”. Nas próximas vezes, pode entrar com a digital. Seus dados só aparecem quando você entra, e ao tocar em “Sair” eles ficam guardados e escondidos.</li>
 <li><b>Conte sua renda.</b> Na tela inicial, digite a receita líquida do mês (o que cai na sua conta) e em quantos meses quer chegar lá.</li>
 <li><b>O app divide para você.</b> 50% para o que é necessário, 30% para o que você quer e 20% para o seu sonho.</li>
 <li><b>Veja a meta e o valor do dia.</b> A meta é o seu 20% de cada mês, somado até o fim do prazo. O valor do dia é o 20% dividido por 30.</li>
@@ -478,7 +491,7 @@ body{background:#fff}.stat,input,.c{background:#fff}.stat.hl{background:var(--ti
 <div id="toast" role="status"></div>
 <script>
 (function(){
-var KEY="desafio2027-v1",BK="desafio2027-v1-apagado",META=0,N=364,HALF=182,part=1,was,rolling=false,sel=0,H=[],V={},PERM=[];
+var KEY="desafio2027-v1",BK="desafio2027-v1-apagado",BASEK=KEY,BASEBK=BK,GATE=(function(){try{return window.self===window.top}catch(e){return false}})(),trava=GATE,META=0,N=364,HALF=182,part=1,was,rolling=false,sel=0,H=[],V={},PERM=[];
 var S={meta:"",n:"",m:"",i:"",ms:12,cabe:"",sq:[],seed:0,ret:"",renda:"",horas:"",hide:false};
 try{var r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 var $=function(i){return document.getElementById(i)};
@@ -486,7 +499,7 @@ if(!S.z2){S.sq=[];S.z2=1}
 if(!S.seed)S.seed=Math.floor(Math.random()*1e9)+1;
 var R=function(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:2})};
 function num(v){var x=parseFloat(v);return isNaN(x)?0:x}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}schedCloud()}
+function save(){if(trava)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}schedCloud()}
 function ub(){$("undo").disabled=!H.length}
 var tt;function toast(t){var e=$("toast");e.textContent=t;e.className="s";clearTimeout(tt);tt=setTimeout(function(){e.className=""},2600)}
 function tween(el,to){var from=el._v||0,t0=performance.now();el._v=to;(function f(t){var k=Math.min(1,(t-t0)/600);el.textContent=R(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
@@ -717,9 +730,9 @@ try{var pr=new PaymentRequest([{supportedMethods:"https://play.google.com/billin
 pr.show().then(function(r){return r.complete("success")}).then(checkPremium).then(function(p){premium=p;cloudUI();if(p){toast("Assinatura ativada! 🎉");if(user)firstSync()}}).catch(function(){toast("Assinatura não concluída.")})}catch(e){toast("Não foi possível abrir a assinatura.")}}
 function fbInit(){if(FB)return Promise.resolve(FB);var p=window.firebase&&window.firebase.firestore?Promise.resolve():ld(FBB+"firebase-app-compat.js").then(function(){return ld(FBB+"firebase-auth-compat.js")}).then(function(){return ld(FBB+"firebase-firestore-compat.js")});
 return p.then(function(){var fb=window.firebase;if(!fb.apps||!fb.apps.length)fb.initializeApp(CFG.firebase);FB={auth:fb.auth(),db:fb.firestore()};
-FB.auth.onAuthStateChanged(function(u){user=u;syncReady=false;cloudUI();if(u&&premium)firstSync()});if(FB.auth.getRedirectResult)FB.auth.getRedirectResult().catch(function(){});return FB})}
+FB.auth.onAuthStateChanged(onAuth);if(FB.auth.getRedirectResult)FB.auth.getRedirectResult().catch(function(){});return FB})}
 function gp(){return new window.firebase.auth.GoogleAuthProvider()}
-function login(){fbInit().then(function(){return FB.auth.signInWithPopup(gp()).catch(function(e){if(e&&/popup/.test(e.code||""))return FB.auth.signInWithRedirect(gp());throw e})}).catch(function(e){toast("Não foi possível entrar: "+((e&&e.code)||"erro"))})}
+function login(){justIn=true;fbInit().then(function(){return FB.auth.signInWithPopup(gp()).catch(function(e){if(e&&/popup/.test(e.code||""))return FB.auth.signInWithRedirect(gp());throw e})}).then(function(){var u=FB.auth.currentUser;if(u){user=u;openApp(u.uid,u.email)}}).catch(function(e){justIn=false;var m=(e&&e.code)?"Não foi possível entrar ("+e.code+").":"Sem conexão com a internet. Conecte-se para entrar com o Google.";if(!$("gate").hidden)gate(canBio()?"bio":"login",m);else toast(m)})}
 function ref(){return FB.db.collection("usuarios").doc(user.uid)}
 function hasLocal(){return (S.sq&&S.sq.length)||num(S.renda)||num(S.meta)}
 function applyCloud(cs){bak(S);S=Object.assign({},DEF,cs);S.z2=1;if(!S.seed)S.seed=1;mk();ensure();H=[];ub();resetPanel();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}fill();tab(1);bi();bkInfo();toast("Dados da nuvem carregados: "+S.sq.length+" casa(s).")}
@@ -738,22 +751,70 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
 function wipeLocal(){try{localStorage.removeItem(KEY);localStorage.removeItem(BK)}catch(e){}S=Object.assign({},DEF,{seed:Math.floor(Math.random()*1e9)+1,z2:1});mk();ensure();H=[];ub();resetPanel();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}fill();tab(1);bi();bkInfo()}
 function delAccount(){if($("delTxt").value.trim().toUpperCase()!=="EXCLUIR"){toast("Digite EXCLUIR para confirmar.");return}if(!user||!FB)return;var also=$("delLocal").checked,u=user;
 ref().delete().then(function(){return u.delete()}).catch(function(e){if(e&&e.code==="auth/requires-recent-login")return u.reauthenticateWithPopup(gp()).then(function(){return ref().delete()}).then(function(){return u.delete()});throw e})
-.then(function(){syncReady=false;user=null;clearTimeout(cloudT);$("delbox").hidden=true;$("delTxt").value="";if(also)wipeLocal();cloudUI();toast("Conta e dados da nuvem excluídos."+(also?" Os dados deste aparelho também foram apagados.":""))})
+.then(function(){syncReady=false;user=null;clearTimeout(cloudT);$("delbox").hidden=true;$("delTxt").value="";if(also){try{localStorage.removeItem(KEY);localStorage.removeItem(BK)}catch(e){}}bioOff(u.uid);setLast(null);unlockedUid=null;lockApp();gate("login");cloudUI();toast("Conta e dados da nuvem excluídos."+(also?" Os dados deste aparelho também foram apagados.":""))})
 .catch(function(e){toast("Não foi possível excluir: "+((e&&e.code)||"erro")+". Tente de novo.")})}
-function cloudUI(){var st=$("nvst"),bt=$("nvbtns"),t="",b="";
-if(inPreview())t="Aqui na prévia do Claude a nuvem não funciona. Ela funciona no app instalado pela Play Store. Por enquanto, use o backup por texto acima.";
+function cloudUI(){var st=$("nvst"),bt=$("nvbtns"),t="",b="",uid=unlockedUid,G=' style="background:var(--green);color:#fff"',bioBtn=(GATE&&bioOK&&uid)?(bioId(uid)?'<button id="nvBioOff">Desativar entrada com digital</button>':'<button id="nvBioOn">Ativar entrada com digital</button>'):'';
+if(inPreview())t="Aqui na prévia do Claude o login e a nuvem não funcionam. Eles funcionam no app instalado. Por enquanto, use o backup por texto acima.";
 else if(!CFG.firebase)t="A nuvem ainda não foi configurada nesta versão do app.";
-else if(user){t="Conectado como <b>"+esc(user.email||"sua conta Google")+"</b>.<br>"+(premium?(syncReady?"✓ Salvamento automático ativo."+(lastCloud?" Último envio: "+new Date(lastCloud).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})+".":""):"Sincronizando…"):"Sua assinatura não está ativa: o salvamento automático está pausado. Seus dados continuam neste aparelho.")+(cloudErr?'<br><span class="warn">'+esc(cloudErr)+'</span>':'');
-b=(premium?'<button id="nvNow" style="background:var(--green);color:#fff">Salvar agora</button>':'<button id="nvBuy" style="background:var(--green);color:#fff">Assinar</button>')+'<button id="nvOut">Sair</button><button id="nvDel" style="background:rgba(217,58,74,.12);color:var(--red)">Excluir minha conta e dados</button>'}
-else if(premium){t="Você é assinante. Entre com sua conta Google para ativar o salvamento automático.";b='<button id="nvIn" style="background:var(--green);color:#fff">Entrar com Google</button>'}
-else{t="Recurso para assinantes do plano anual.";b='<button id="nvBuy" style="background:var(--green);color:#fff">Assinar</button><button id="nvRes">Já assinei: restaurar compra</button>'}
+else if(user){t="Conectado como <b>"+esc(user.email||"sua conta Google")+"</b><br>"+(premium?(syncReady?"✓ Salvamento automático na nuvem ativo."+(lastCloud?" Último envio: "+new Date(lastCloud).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})+".":""):"Sincronizando…"):"O salvamento na nuvem é exclusivo para assinantes. Seus dados ficam guardados neste aparelho e só aparecem quando você entra na sua conta.")+(cloudErr?'<br><span class="warn">'+esc(cloudErr)+'</span>':'');
+b=(premium?'<button id="nvNow"'+G+'>Salvar agora</button>':'<button id="nvBuy"'+G+'>Assinar</button><button id="nvRes">Já assinei: restaurar compra</button>')+bioBtn+'<button id="nvOut">Sair</button><button id="nvDel" style="background:rgba(217,58,74,.12);color:var(--red)">Excluir minha conta e dados</button>'}
+else if(uid){t="Aberto com a digital neste aparelho. Entre com o Google para "+(premium?"sincronizar com a nuvem.":"gerenciar sua conta.");b='<button id="nvIn"'+G+'>Entrar com Google</button>'+bioBtn+'<button id="nvOut">Sair</button>'}
+else if(premium){t="Você é assinante. Entre com sua conta Google para ativar o salvamento automático.";b='<button id="nvIn"'+G+'>Entrar com Google</button>'}
+else{t="Recurso para assinantes do plano anual.";b='<button id="nvBuy"'+G+'>Assinar</button><button id="nvRes">Já assinei: restaurar compra</button>'}
 st.innerHTML=t;bt.innerHTML=b}
 $("nvbtns").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var id=b.id;
 if(id=="nvIn")login();else if(id=="nvBuy")buy();else if(id=="nvRes")checkPremium().then(function(p){premium=p;cloudUI();toast(p?"Assinatura encontrada! ✓":"Nenhuma assinatura encontrada nesta conta da Play Store.");if(p&&!FB&&CFG.firebase&&!inPreview())fbInit()});
-else if(id=="nvNow"){syncReady?pushCloud():firstSync()}else if(id=="nvOut"){pushCloud();FB.auth.signOut();syncReady=false;toast("Você saiu da conta. Os dados continuam neste aparelho.")}
+else if(id=="nvNow"){syncReady?pushCloud():firstSync()}else if(id=="nvOut"){signOutApp()}
+else if(id=="nvBioOn"){var em=(user&&user.email)||((lastU()||{}).email)||"";bioEnroll(unlockedUid,em).then(function(){toast("Entrada com digital ativada!");cloudUI()}).catch(function(){toast("Não foi possível ativar a digital.")})}
+else if(id=="nvBioOff"){bioOff(unlockedUid);cloudUI();toast("Entrada com digital desativada.")}
 else if(id=="nvDel"){$("delbox").hidden=false;$("delbox").scrollIntoView({block:"center",behavior:"smooth"})}});
 $("delGo").onclick=delAccount;$("delNo").onclick=function(){$("delbox").hidden=true;$("delTxt").value=""};
-checkPremium().then(function(p){premium=p;if(CFG.firebase&&!inPreview())fbInit().catch(function(){cloudErr="Não foi possível carregar a nuvem (sem conexão?).";cloudUI()});cloudUI()});
+/* ===== Tela de entrada, contas e digital ===== */
+var LAST="poupa-last",justIn=false,unlockedUid=null,bioOK=false,PIMG=(document.querySelector("#mas img")||{}).src||"";
+function lastU(){try{return JSON.parse(localStorage.getItem(LAST)||"null")}catch(e){return null}}
+function setLast(o){try{o?localStorage.setItem(LAST,JSON.stringify(o)):localStorage.removeItem(LAST)}catch(e){}}
+function bioId(uid){try{return uid?localStorage.getItem("poupa-bio:"+uid):null}catch(e){return null}}
+function bioOff(uid){try{localStorage.removeItem("poupa-bio:"+uid)}catch(e){}}
+function canBio(){var L=lastU();return !!(bioOK&&L&&!L.out&&bioId(L.uid))}
+function b64(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unb64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return a}
+function bioAvail(){try{return window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable?PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable():Promise.resolve(false)}catch(e){return Promise.resolve(false)}}
+function bioEnroll(uid,email){return navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"Poupa!"},user:{id:new TextEncoder().encode(uid),name:email||"usuario",displayName:email||"Poupa!"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:60000,attestation:"none"}}).then(function(c){if(!c)throw new Error("cancelado");localStorage.setItem("poupa-bio:"+uid,b64(c.rawId));return true})}
+function bioCheck(uid){var id=bioId(uid);if(!id)return Promise.reject(new Error("sem digital"));return navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:unb64(id),transports:["internal"]}],userVerification:"required",timeout:60000}}).then(function(a){if(!a)throw new Error("cancelado");return true})}
+function loadUser(uid){KEY=BASEK+":"+uid;BK=BASEBK+":"+uid;var raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
+if(!raw){try{var leg=localStorage.getItem(BASEK);if(leg){raw=leg;localStorage.setItem(KEY,leg);localStorage.removeItem(BASEK);var lb=localStorage.getItem(BASEBK);if(lb){localStorage.setItem(BK,lb);localStorage.removeItem(BASEBK)}}}catch(e){}}
+var d={};try{d=raw?JSON.parse(raw):{}}catch(e){}
+S=Object.assign({},DEF,{seed:Math.floor(Math.random()*1e9)+1},d);if(!S.sq)S.sq=[];S.z2=1;if(!S.seed)S.seed=1;mk();ensure();H=[];ub();resetPanel();trava=false;save();fill();tab(1);bi();bkInfo()}
+function lockApp(){trava=true;KEY=BASEK+":__";BK=BASEBK+":__";S=Object.assign({},DEF,{seed:1,z2:1});mk();ensure();H=[];ub();resetPanel();fill();tab(1);bi();bkInfo();document.body.classList.add("lk")}
+function gate(st,msg){var L=lastU(),h='<img class="gimg" alt="Poupa, a formiguinha" src="'+PIMG+'"><h1>Poupa!</h1>';
+if(st=="load")h+='<p class="mut">Carregando…</p>';
+else if(st=="demo")h+='<p>Na prévia do Claude, o login não funciona. Ele funciona no app instalado.</p><button class="gbtn" id="gDemo">Ver demonstração</button>';
+else if(st=="bio")h+='<p>Olá'+(L&&L.email?', <b>'+esc(L.email)+'</b>':'')+'!</p><button class="gbtn" id="gBio">Entrar com a digital</button><button class="galt" id="gIn">Entrar com Google</button><button class="glink" id="gOther">Usar outra conta</button>';
+else h+='<p>Seu desafio de poupança diária, brincando. Entre com sua conta Google para começar: seus dados ficam protegidos e só aparecem quando você entra.</p><button class="gbtn" id="gIn">Entrar com Google</button>'+(L&&L.email?'<p class="mut" style="margin-top:10px">Última conta usada: '+esc(L.email)+'</p>':'');
+h+='<p class="gmsg" role="status">'+(msg?esc(msg):'')+'</p><p class="mut gsmall">O Poupa nunca pede número de conta, agência, cartão ou senha.'+(GATE?' <a href="privacidade.html" style="color:var(--gd)">Política de privacidade</a>':'')+'</p>';
+var g=$("gate");g.innerHTML='<div class="gin">'+h+'</div>';g.hidden=false;document.body.classList.add("lk")}
+function openApp(uid,email){if(unlockedUid===uid&&!trava){cloudUI();if(user&&premium&&!syncReady)firstSync();return}
+unlockedUid=uid;setLast({uid:uid,email:email||"",out:false});loadUser(uid);$("gate").hidden=true;document.body.classList.remove("lk");cloudUI();if(user&&premium)firstSync();setTimeout(askBio,900)}
+function askBio(){if(!GATE||!bioOK||!unlockedUid||bioId(unlockedUid))return;try{if(localStorage.getItem("poupa-bio-perguntou:"+unlockedUid))return}catch(e){}$("bioask").hidden=false}
+$("bioYes").onclick=function(){var em=(user&&user.email)||((lastU()||{}).email)||"";$("bioask").hidden=true;bioEnroll(unlockedUid,em).then(function(){toast("Pronto! Na próxima vez, entre com a digital.");cloudUI()}).catch(function(){toast("Não foi possível ativar a digital. Você pode tentar depois em “Minha conta”.")})};
+$("bioNo").onclick=function(){$("bioask").hidden=true;try{localStorage.setItem("poupa-bio-perguntou:"+unlockedUid,"1")}catch(e){}};
+function signOutApp(){pushCloud();var L=lastU();if(L){L.out=true;setLast(L)}if(FB)FB.auth.signOut();syncReady=false;unlockedUid=null;lockApp();gate("login");toast("Você saiu. Seus dados ficam guardados e protegidos até você entrar de novo.")}
+function onAuth(u){user=u;syncReady=false;if(!GATE){cloudUI();return}
+if(u){var L=lastU();if(justIn||(unlockedUid===u.uid&&!trava)){justIn=false;openApp(u.uid,u.email);return}
+if(trava&&L&&L.uid===u.uid&&!L.out&&bioId(u.uid)&&bioOK){gate("bio");return}
+if(L&&L.out&&L.uid===u.uid){FB.auth.signOut();return}
+openApp(u.uid,u.email)}
+else{if(trava)gate(canBio()?"bio":"login");else cloudUI()}}
+$("gate").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var id=b.id;
+if(id=="gDemo"){$("gate").hidden=true;document.body.classList.remove("lk")}
+else if(id=="gIn"){gate("load");login()}
+else if(id=="gBio"){var L=lastU();bioCheck(L.uid).then(function(){openApp(L.uid,L.email)}).catch(function(){gate("bio","Não foi possível confirmar a digital. Tente de novo ou entre com o Google.")})}
+else if(id=="gOther"){if(FB)FB.auth.signOut();var L2=lastU();if(L2){L2.out=true;setLast(L2)}gate("login")}});
+bioAvail().then(function(ok){bioOK=!!ok;if(GATE&&trava&&canBio())gate("bio");cloudUI()});
+checkPremium().then(function(p){premium=p;cloudUI();if(user&&!trava&&p&&!syncReady)firstSync()});
+if(!GATE){gate("demo")}
+else{lockApp();gate(canBio()?"bio":"load");if(CFG.firebase)fbInit().catch(function(){if(trava)gate(canBio()?"bio":"login","Sem conexão com a internet. Conecte-se para entrar com o Google.")});else gate("login","A configuração da conta não foi encontrada.")}
 cloudUI();
 fill();bi();bkInfo();persist();setTimeout(maybeBk,1500);
 if(S.n)toast("Bem-vindo de volta, "+S.n+"!");
