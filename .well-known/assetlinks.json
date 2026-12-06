@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.qzoom2art.poupa",
+    "sha256_cert_fingerprints": ["C6:50:A9:00:E2:38:32:B6:D6:82:E0:73:83:20:F5:6D:86:53:91:EA:4B:DF:FE:86:1E:A1:0D:22:38:99:AC:6B"]
+  }
+}]
